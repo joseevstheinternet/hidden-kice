@@ -1,45 +1,39 @@
 # HIDDEN KICE 스토어
 
-교재 목록을 Supabase에서 불러와 보여 주는 Next.js 앱입니다.
+히든카이스 교재 목록 페이지. 신입사원 테스트 과제로 만들었다.
 
-- Next.js (App Router), React, JavaScript, CSS Modules
-- Supabase, Vercel
+https://hidden-kice-five.vercel.app
+
+Next.js, Supabase, CSS Modules, Vercel
 
 ## 실행
 
-1. Supabase SQL Editor에서 `supabase/schema.sql`을 실행합니다.
-2. `.env.example`을 복사해 `.env.local`을 만들고 Supabase URL과 키를 넣습니다.
-3. `npm install` 후 `npm run dev`를 실행합니다.
+```
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-## 기능
+`.env.local`에 Supabase URL과 publishable key를 넣는다. 테이블과 더미 데이터는 `supabase/schema.sql`을 SQL Editor에서 돌리면 생긴다.
 
-- 교재 목록 CSR 조회 (로딩, 에러, 빈 결과 처리)
-- 제목 검색, 전체/패스/단품 필터, 페이지네이션
-- 반응형 레이아웃
-
-## 폴더 구조
+## 폴더
 
 ```
 src/
-├─ app/           라우팅과 페이지 조립
-├─ components/    여러 기능에서 함께 쓰는 UI (layout, ui)
-├─ features/      기능별 코드
-│  ├─ banner/
-│  └─ products/
-│     ├─ api/         Supabase 조회
-│     ├─ hooks/       로딩, 에러, 결과 상태 관리
-│     └─ components/  교재 화면
-├─ hooks/         공용 훅
-├─ lib/           Supabase 클라이언트, 포맷 함수
-└─ constants/     메뉴, 푸터 문구
+  app/         페이지
+  components/  헤더, 푸터, 검색창, 페이지네이션
+  features/    기능별 코드 (banner, products)
+  hooks/       공용 훅
+  lib/         Supabase 클라이언트, 가격 포맷
+  constants/   메뉴, 푸터 문구
 ```
 
-기능이 늘면 `features/cart`처럼 폴더를 추가합니다. 화면은 훅을, 훅은 `api`를 호출하므로 데이터 출처가 바뀌면 `api`만 수정하면 됩니다.
+교재 관련 코드는 전부 `features/products`에 있다. 장바구니를 만든다면 `features/cart`를 추가하면 된다.
 
-## 데이터 흐름
+교재는 브라우저에서 불러온다(CSR). `ProductSection` → `useProducts` → `getProducts` 순서로 호출하고, Supabase를 직접 부르는 곳은 `getProducts` 하나뿐이다. 검색, 필터, 페이지 이동도 여기서 조건만 바꿔 12개씩 가져온다.
 
-`ProductSection`(검색어, 분류, 페이지 상태) → `useProducts` → `getProducts` → Supabase
+## 메모
 
-할인율은 시안에 적힌 값(정가 76,000원, 판매가 64,800원, 5%)을 그대로 보여 주려고 별도 컬럼으로 저장합니다. 계산값(약 15%)과는 다릅니다.
-
-한 번에 12개만 조회합니다. 공개 키로는 읽기만 가능하도록 RLS와 권한을 설정했습니다.
+- 시안의 패스 상품은 76,000원 → 64,800원인데 할인율이 5%로 적혀 있다. 계산하면 15% 정도지만 일단 시안대로 두고 `discount_rate` 컬럼에 따로 저장했다.
+- 배너 슬라이드(1/5), 장바구니, 알림, 스토어 외 메뉴는 화면만 있고 동작하지 않는다.
+- 시안이 1440px이라 그보다 넓은 화면에서는 배너 높이를 490px로 고정하고 배경만 늘렸다.
