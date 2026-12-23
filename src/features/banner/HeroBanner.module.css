@@ -1,6 +1,7 @@
 .banner {
   position: relative;
-  aspect-ratio: 1440 / 490;
+  /* 시안 폭(1440px)까지는 비율대로 줄고, 더 넓으면 490px을 유지한다. */
+  height: min(490px, calc(100vw * 490 / 1440));
   border-bottom: 1px solid #e5e5e5;
   background: #f2f5f8;
 }
@@ -11,7 +12,7 @@
 
 .count {
   position: absolute;
-  right: 40px;
+  right: max(40px, calc(50% - 680px));
   bottom: 30px;
   min-width: 60px;
   padding: 4px 10px;
