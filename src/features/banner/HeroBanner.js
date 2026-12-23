@@ -7,7 +7,7 @@ export default function HeroBanner() {
       <h1 className="srOnly">히든카이스 교재 스토어</h1>
       <Image
         src="/images/banner.png"
-        alt="히든카이스, 모두가 푸는 건 이유가 있습니다"
+        alt="히든카이스, 모두가 푸는 건 이유가 있습니다. 상위권이 선택한 문제집, 결과로 증명된 실전 대비서"
         fill
         sizes="100vw"
         loading="eager"

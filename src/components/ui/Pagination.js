@@ -14,7 +14,7 @@ export default function Pagination({ page, totalPages, onChange }) {
         disabled={page === 1}
         aria-label="이전 페이지"
       >
-        <Icon name="prev" size={18} />
+        <Icon name="prev" />
       </button>
       {pages.map((number) => (
         <button
@@ -33,7 +33,7 @@ export default function Pagination({ page, totalPages, onChange }) {
         disabled={page === totalPages}
         aria-label="다음 페이지"
       >
-        <Icon name="next" size={18} />
+        <Icon name="next" />
       </button>
     </nav>
   );

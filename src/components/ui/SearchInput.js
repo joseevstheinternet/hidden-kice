@@ -4,7 +4,7 @@ import styles from "./SearchInput.module.css";
 export default function SearchInput({ value, onChange, placeholder = "검색" }) {
   return (
     <div className={styles.box}>
-      <Icon name="search" size={20} />
+      <Icon name="search" />
       <input
         type="text"
         value={value}
@@ -13,7 +13,7 @@ export default function SearchInput({ value, onChange, placeholder = "검색" })
         aria-label={placeholder}
       />
       <button type="button" onClick={() => onChange("")} aria-label="검색어 지우기">
-        <Icon name="close" size={16} />
+        <Icon name="close" />
       </button>
     </div>
   );

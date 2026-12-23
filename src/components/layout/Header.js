@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import { NAV_ITEMS } from "@/constants/site";
@@ -8,7 +9,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
       <Link href="/" className={styles.logo}>
-        HIDDEN KICE
+        <Image src="/images/logo.svg" alt="HIDDEN KICE" width={143} height={18} />
       </Link>
 
       <nav className={styles.nav} aria-label="주 메뉴">
