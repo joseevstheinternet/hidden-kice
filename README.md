@@ -1,6 +1,6 @@
 # HIDDEN KICE 스토어
 
-히든카이스 교재 목록 페이지. 신입사원 테스트 과제.
+히든카이스 교재 목록 페이지
 
 https://hidden-kice-five.vercel.app
 
