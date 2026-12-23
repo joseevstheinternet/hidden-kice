@@ -1,0 +1,86 @@
+.header {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  box-shadow: 0 3px 4px rgb(0 0 0 / 12%);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  height: 100px;
+}
+
+.logo {
+  color: var(--color-primary);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+  margin-left: 99px;
+  color: var(--color-gray-500);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.nav .active {
+  color: var(--color-primary);
+}
+
+.actions {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.actions button {
+  position: relative;
+  display: flex;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 10px;
+  line-height: 15px;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .nav {
+    margin-left: 40px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 18px;
+    padding-bottom: 14px;
+    row-gap: 14px;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: 20px;
+    overflow-x: auto;
+    font-size: 15px;
+  }
+}

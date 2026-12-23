@@ -1,0 +1,28 @@
+.section {
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 17px;
+  margin-bottom: 36px;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 24px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 24px;
+  }
+
+  .toolbar > :first-child {
+    width: 100%;
+  }
+}

@@ -1,0 +1,41 @@
+.card {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.thumbnail {
+  position: relative;
+  aspect-ratio: 250 / 320;
+  overflow: hidden;
+  border: 1px solid var(--color-gray-50);
+  border-radius: 6px;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.category {
+  margin-top: 4px;
+  color: var(--color-gray-300);
+}
+
+.title {
+  margin-bottom: 8px;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 23px;
+}
+
+.originalPrice {
+  color: var(--color-gray-200);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.price span {
+  margin-right: 6px;
+  color: var(--color-secondary);
+}

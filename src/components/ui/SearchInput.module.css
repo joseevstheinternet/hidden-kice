@@ -1,0 +1,36 @@
+.box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 250px;
+  height: 42px;
+  padding: 8px;
+  border: 1px solid var(--color-gray-100);
+  border-radius: 6px;
+  color: var(--color-gray-300);
+}
+
+.box:focus-within {
+  border-color: var(--color-primary);
+}
+
+.box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--color-gray-800);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.box input::placeholder {
+  color: var(--color-gray-300);
+}
+
+.box button,
+.box svg {
+  display: flex;
+  flex-shrink: 0;
+}

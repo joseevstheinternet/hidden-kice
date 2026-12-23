@@ -1,0 +1,30 @@
+.footer {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 60px;
+  color: var(--color-gray-200);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.links {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.links li + li::before {
+  content: "|";
+  margin: 0 16px;
+}
+
+.copyright {
+  margin-top: 8px;
+}
+
+@media (max-width: 1024px) {
+  .footer {
+    padding: 32px var(--gutter);
+  }
+}

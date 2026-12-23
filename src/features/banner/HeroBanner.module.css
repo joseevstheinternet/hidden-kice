@@ -1,0 +1,38 @@
+.banner {
+  position: relative;
+  aspect-ratio: 1440 / 490;
+  border-bottom: 1px solid #e5e5e5;
+  background: #f2f5f8;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.count {
+  position: absolute;
+  right: 40px;
+  bottom: 30px;
+  min-width: 60px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 30%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.count b {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .count {
+    right: 12px;
+    bottom: 10px;
+    min-width: 0;
+    font-size: 12px;
+  }
+}
