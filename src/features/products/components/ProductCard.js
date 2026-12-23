@@ -19,6 +19,7 @@ export default function ProductCard({ product }) {
           src={product.image_url}
           alt={title}
           fill
+          quality={90}
           sizes="(max-width: 640px) 50vw, 250px"
           className={styles.image}
         />
